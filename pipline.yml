@@ -1,0 +1,23 @@
+name: Python CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test: 
+    runs-on: ubuntu-lastest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/Checkout@v4    
+
+      - name: Set up Python
+        uses: actions/setup-Python@v5
+        with:
+          Python-version: '3.12'
+
+      - name: Run application
+        run: Python test.py     
